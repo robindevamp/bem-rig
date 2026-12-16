@@ -257,7 +257,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
             <div class="addr" id="caRow" hidden>
               <code id="caAddr"></code>
               <button class="btn sm" type="button" id="caCopy" data-i18n="ca.copy">Copy</button>
-              <a class="btn sm ghost" id="caFlap" target="_blank" rel="noopener" data-i18n="ca.flap">Trade on four.meme ↗</a>
+              <a class="btn sm ghost" id="caFlap" target="_blank" rel="noopener" data-i18n="ca.flap">Trade on Flap ↗</a>
               <a class="btn sm ghost" id="caScan" target="_blank" rel="noopener">BscScan ↗</a>
             </div>
           </div>
@@ -425,7 +425,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <h2 data-i18n="guide.h2">Start mining in 6 steps</h2>
       <div class="guide">
         <div class="g"><h3 data-i18n="g1.t">Get a wallet</h3><p data-i18n="g1.d">Use MetaMask, OKX, Binance Wallet or any compatible wallet. Switch to BNB Smart Chain and keep a little BNB for gas.</p></div>
-        <div class="g"><h3 data-i18n="g2.t">Buy the token</h3><p data-i18n="g2.d">Buy the official token on four.meme using the Official CA above. Every buy and sell pays BNB tax into the vault, which is where all BEM comes from.</p></div>
+        <div class="g"><h3 data-i18n="g2.t">Buy the token</h3><p data-i18n="g2.d">Buy the official token on Flap using the Official CA above. Every buy and sell pays BNB tax into the vault, which is where all BEM comes from.</p></div>
         <div class="g"><h3 data-i18n="g3.t">Connect</h3><p data-i18n="g3.d">Tap Connect wallet at the top. RigFarm reads your token balance, your rigs and your pending BEM.</p></div>
         <div class="g"><h3 data-i18n="g4.t">Buy 5+ rigs</h3><p data-i18n="g4.d">Pick a number and tap Burn token &amp; buy rigs. The first time, your wallet asks you to approve the token. At 5 rigs they start spinning.</p></div>
         <div class="g"><h3 data-i18n="g5.t">Watch BEM flow</h3><p data-i18n="g5.d">Pending BEM grows every second. When new tax arrives, anyone can tap Harvest to swap it into BEM and top up the pool.</p></div>
@@ -436,7 +436,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
         <details><summary data-i18n="f2.q">Why do I need at least 5 rigs?</summary><p data-i18n="f2.a">That is the vault rule. Wallets under 5 rigs earn nothing. Once you reach 5, you earn from that moment on, with no back pay.</p></details>
         <details><summary data-i18n="f3.q">Where do the tokens I spend on rigs go?</summary><p data-i18n="f3.a">They are sent to the burn address 0x…dEaD, which lowers the supply. Nobody can get them back.</p></details>
         <details><summary data-i18n="f4.q">Do rigs expire? Can I transfer them?</summary><p data-i18n="f4.a">Rigs are permanent and tied to the wallet that bought them. They cannot be transferred. The more rigs there are, the smaller each rig's share.</p></details>
-        <details><summary data-i18n="f5.q">Can the dev withdraw the vault?</summary><p data-i18n="f5.a">No. The contract has no owner. The dev only receives the commission recommended by Flap, taken automatically at each harvest.</p></details>
+        <details><summary data-i18n="f5.q">Can the dev withdraw the vault?</summary><p data-i18n="f5.a">No. The contract has no owner. At each harvest 20% of the tax BNB goes to the deployer wallet and the other 80% buys BEM for miners.</p></details>
       </div>
     </div>
   </section>
@@ -463,10 +463,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 /* ───────── config ───────── */
 const CFG = {
   chainIdHex: "0x38",
-  factory: "0xF33fA8b80906Eb74F49D9175EC51C04d3055d939",
+  factory: "0xc324067061747e4f9bae44002f264948b59c2bda",
   vaultPortal: "0x90497450f2a706f1951b5bdda52B4E5d16f34C06",
-  factoryDeployBlock: 139614000, // scan floor for the four.meme launch
-  fourMemeManager: "0x5c952063c7fc8610FFDB798152D69F0B9550762b", // four.meme TokenManager2 (BSC)
+  factoryDeployBlock: 139617711,
   // SHA-256 of the lowercase dev wallet address. The address itself is never stored or shown.
   devHash: "a26999358138633bc209f869520b36824907d21eca65c07e791a5c56ee31e7ca",
   // Optional: paste the official CA here to skip on-chain detection.
@@ -474,7 +473,7 @@ const CFG = {
   rpcs: ["https://bsc-rpc.publicnode.com","https://bsc-dataseed.bnbchain.org","https://bsc-dataseed1.defibit.io"],
   bemDecimals: 8, tokenDecimals: 18
 };
-const TOPIC_CREATED = "0x396d5e902b675b032348d3d2e9517ee8f0c4a926603fbc075d3d282ff00cad20"; // four.meme TokenCreate(creator,token,requestId,name,symbol,totalSupply,launchTime,launchFee)
+const TOPIC_CREATED = "0x1a9fe01bcb4855c926d7757a81014e36cae596a0e3047d297d2cf88ca298a77d"; // FlapTaxVaultTokenCreated(token,vault,vaultFactory)
 const SEL = { userInfo:"1959a002", stats:"d80528ae", quote:"97d17375", buy:"ac34db24", claim:"4e71d92d", harvest:"4641257d",
   minMachines:"bf963d6f", price:"92ced406", balanceOf:"70a08231", allowance:"dd62ed3e", approve:"095ea7b3", symbol:"95d89b41", getVault:"0eb9af38" };
 
@@ -486,14 +485,14 @@ en:{
  "hero.h1":"Burn token.<br><em>Run rigs.</em><br>Mine <span class=\"bem\">BEM</span>.",
  "hero.lede":"Every trade of the token pays BNB tax. The RigFarm vault swaps that BNB into $BEM on PancakeSwap and streams it over 7 days to every wallet running 5 rigs or more.",
  "hero.connect":"Connect wallet to see your rigs","hero.mine":"View my rigs","hero.how":"See how it works",
- "ca.label":"Official CA","ca.searching":"Looking for the official token…","ca.found":"Verified on-chain: created on four.meme by the RigFarm dev wallet",
- "ca.none":"Not launched yet. The official CA appears here as soon as the token is created.","ca.copy":"Copy","ca.flap":"Trade on four.meme ↗",
+ "ca.label":"Official CA","ca.searching":"Looking for the official token…","ca.found":"Verified on-chain: launched by the RigFarm dev wallet through the RigFarm factory",
+ "ca.none":"Not launched yet. The official CA appears here as soon as the token is created.","ca.copy":"Copy","ca.flap":"Trade on Flap ↗",
  "tele.total":"Total rigs","tele.mining":"Rigs mining","tele.perday":"BEM mined / day","tele.pending":"Tax BNB waiting",
  "mode.live":"Live data · BNB Chain","mode.demo":"Sample data","hint.demo":"Showing sample numbers until the official token is live.","hint.live":"Vault {v} · token {s}","hint.err":"Could not read the vault yet ({e}). Showing sample numbers.",
  "flow.eyebrow":"How it works","flow.h2":"From BNB tax to BEM in your wallet","flow.lede":"Five steps running in a loop. Tap a step to see where the money goes, or let it play.",
  "play.pause":"Pause","play.play":"Play",
  "step.1":"Buy rigs","step.2":"Tax","step.3":"Harvest","step.4":"Mine","step.5":"Claim",
- "s1.t":"Buy rigs by burning the token","s1.d":"Each rig costs token worth about 0.1 BNB. The token goes straight to the burn address. A wallet needs 5 rigs or more to share in BEM.",
+ "s1.t":"Buy rigs by burning the token","s1.d":"Each rig costs token worth about 0.05 BNB. The token goes straight to the burn address. A wallet needs 5 rigs or more to share in BEM.",
  "s2.t":"BNB tax flows into the vault","s2.d":"Every buy or sell on Flap sends its BNB tax to the MinerVault. The vault records it and waits.",
  "s3.t":"Harvest swaps BNB into BEM","s3.d":"Anyone can call Harvest. The vault takes its commission, then swaps up to 1 BNB into BEM on PancakeSwap V3. The swap cancels itself if the price is more than 2% off the 30-minute average.",
  "s4.t":"The pool streams BEM every second","s4.d":"Bought BEM is released evenly over 7 days. Each new harvest adds to what is left and restarts the 7-day stream.",
@@ -517,7 +516,7 @@ en:{
  "calc.oTotal":"BEM bought by vault / day","calc.oMine":"Your BEM / day","calc.oBack":"Days to pay back your rigs","calc.below":"0 (needs {m}+ rigs)","days":"{n} days",
  "guide.eyebrow":"Guide","guide.h2":"Start mining in 6 steps",
  "g1.t":"Get a wallet","g1.d":"Use MetaMask, OKX, Binance Wallet or any compatible wallet. Switch to BNB Smart Chain and keep a little BNB for gas.",
- "g2.t":"Buy the token","g2.d":"Buy the official token on four.meme using the Official CA above. Every buy and sell pays BNB tax into the vault, which is where all BEM comes from.",
+ "g2.t":"Buy the token","g2.d":"Buy the official token on Flap using the Official CA above. Every buy and sell pays BNB tax into the vault, which is where all BEM comes from.",
  "g3.t":"Connect","g3.d":"Tap Connect wallet at the top. RigFarm reads your token balance, your rigs and your pending BEM.",
  "g4.t":"Buy 5+ rigs","g4.d":"Pick a number and tap Burn token & buy rigs. The first time, your wallet asks you to approve the token. At 5 rigs they start spinning.",
  "g5.t":"Watch BEM flow","g5.d":"Pending BEM grows every second. When new tax arrives, anyone can tap Harvest to swap it into BEM and top up the pool.",
@@ -526,7 +525,7 @@ en:{
  "f2.q":"Why do I need at least 5 rigs?","f2.a":"That is the vault rule. Wallets under 5 rigs earn nothing. Once you reach 5, you earn from that moment on, with no back pay.",
  "f3.q":"Where do the tokens I spend on rigs go?","f3.a":"They are sent to the burn address 0x…dEaD, which lowers the supply. Nobody can get them back.",
  "f4.q":"Do rigs expire? Can I transfer them?","f4.a":"Rigs are permanent and tied to the wallet that bought them. They cannot be transferred. The more rigs there are, the smaller each rig's share.",
- "f5.q":"Can the dev withdraw the vault?","f5.a":"No. The contract has no owner. The dev only receives the commission recommended by Flap, taken automatically at each harvest.",
+ "f5.q":"Can the dev withdraw the vault?","f5.a":"No. The contract has no owner. At each harvest 20% of the tax BNB goes to the deployer wallet and the other 80% buys BEM for miners.",
  "footer":"The contracts have not been audited. BEM and the token can lose value fast. Nothing here is investment advice.",
  "wm.title":"Choose a wallet","wm.note":"Wallets show their logo when installed in this browser. On mobile, open this page inside your wallet's browser.","wm.installed":"Installed","wm.install":"Install ↗","wm.browser":"Browser wallet",
  "acct.connect":"Connect wallet","acct.disconnect":"Disconnect","acct.wrong":"Wrong network","acct.switch":"Switch to BNB Chain",
@@ -545,14 +544,14 @@ zh:{
  "hero.h1":"销毁代币<br><em>启动矿机</em><br>挖 <span class=\"bem\">BEM</span>",
  "hero.lede":"代币的每一笔交易都会缴纳 BNB 税。RigFarm 金库把这些 BNB 在 PancakeSwap 换成 $BEM，并在 7 天内持续释放给持有 5 台及以上矿机的钱包。",
  "hero.connect":"连接钱包查看矿机","hero.mine":"查看我的矿机","hero.how":"了解运作方式",
- "ca.label":"官方合约","ca.searching":"正在查找官方代币…","ca.found":"链上已验证：由 RigFarm 开发者钱包在 four.meme 创建",
- "ca.none":"尚未发行。代币创建后，官方合约地址会立即显示在这里。","ca.copy":"复制","ca.flap":"在 four.meme 交易 ↗",
+ "ca.label":"官方合约","ca.searching":"正在查找官方代币…","ca.found":"链上已验证：由 RigFarm 开发者钱包通过 RigFarm 工厂发行",
+ "ca.none":"尚未发行。代币创建后，官方合约地址会立即显示在这里。","ca.copy":"复制","ca.flap":"在 Flap 交易 ↗",
  "tele.total":"矿机总数","tele.mining":"挖矿中的矿机","tele.perday":"每日产出 BEM","tele.pending":"待兑换的 BNB 税",
  "mode.live":"实时数据 · BNB Chain","mode.demo":"示例数据","hint.demo":"官方代币上线前显示示例数据。","hint.live":"金库 {v} · 代币 {s}","hint.err":"暂时无法读取金库（{e}），显示示例数据。",
  "flow.eyebrow":"运作方式","flow.h2":"从 BNB 税到你钱包里的 BEM","flow.lede":"五个步骤循环运行。点击任一步骤查看资金流向，或让它自动播放。",
  "play.pause":"暂停","play.play":"播放",
  "step.1":"买矿机","step.2":"税收","step.3":"兑换","step.4":"挖矿","step.5":"领取",
- "s1.t":"销毁代币购买矿机","s1.d":"每台矿机价格约等于 0.1 BNB 的代币，代币直接进入销毁地址。钱包需持有 5 台及以上矿机才能分得 BEM。",
+ "s1.t":"销毁代币购买矿机","s1.d":"每台矿机价格约等于 0.05 BNB 的代币，代币直接进入销毁地址。钱包需持有 5 台及以上矿机才能分得 BEM。",
  "s2.t":"BNB 税流入金库","s2.d":"在 Flap 上的每一笔买入或卖出，其 BNB 税都会进入 MinerVault。金库先记账，暂不操作。",
  "s3.t":"Harvest 把 BNB 换成 BEM","s3.d":"任何人都可以调用 Harvest。金库扣除佣金后，在 PancakeSwap V3 上把最多 1 BNB 换成 BEM。若价格偏离 30 分钟均价超过 2%，交易自动取消。",
  "s4.t":"矿池每秒释放 BEM","s4.d":"买入的 BEM 在 7 天内平均释放。每次新的 Harvest 会与剩余部分合并，重新开始 7 天释放。",
@@ -576,7 +575,7 @@ zh:{
  "calc.oTotal":"金库每日买入 BEM","calc.oMine":"你的每日 BEM","calc.oBack":"矿机回本天数","calc.below":"0（需 {m} 台以上）","days":"{n} 天",
  "guide.eyebrow":"教程","guide.h2":"6 步开始挖矿",
  "g1.t":"准备钱包","g1.d":"使用 MetaMask、OKX、Binance Wallet 或其他兼容钱包。切换到 BNB Smart Chain，并预留少量 BNB 作为 Gas。",
- "g2.t":"购买代币","g2.d":"使用上方的官方合约地址在 four.meme 购买官方代币。每一笔买卖都会把 BNB 税缴入金库，这是所有 BEM 的来源。",
+ "g2.t":"购买代币","g2.d":"使用上方的官方合约地址在 Flap 购买官方代币。每一笔买卖都会把 BNB 税缴入金库，这是所有 BEM 的来源。",
  "g3.t":"连接钱包","g3.d":"点击右上角的连接钱包。RigFarm 会读取你的代币余额、矿机数量和待领取的 BEM。",
  "g4.t":"购买 5 台以上","g4.d":"选择数量后点击销毁代币并购买矿机。首次会请求授权代币。达到 5 台后矿机开始运转。",
  "g5.t":"查看 BEM 流入","g5.d":"待领取 BEM 每秒增长。有新税收时，任何人都可以点击 Harvest，把税收换成 BEM 注入矿池。",
@@ -585,7 +584,7 @@ zh:{
  "f2.q":"为什么至少需要 5 台矿机？","f2.a":"这是金库规则。不足 5 台的钱包没有收益。达到 5 台后从该时刻开始计算收益，不补发之前的部分。",
  "f3.q":"买矿机花掉的代币去了哪里？","f3.a":"代币被发送到销毁地址 0x…dEaD，减少总供应量，任何人都无法取回。",
  "f4.q":"矿机会过期吗？可以转让吗？","f4.a":"矿机永久有效，绑定购买它的钱包，不能转让。矿机越多，每台分到的 BEM 越少。",
- "f5.q":"开发者能取走金库里的资金吗？","f5.a":"不能。合约没有 owner。开发者只获得 Flap 推荐的佣金，在每次 Harvest 时自动扣除。",
+ "f5.q":"开发者能取走金库里的资金吗？","f5.a":"不能。合约没有 owner。每次 Harvest 时，20% 的 BNB 税归部署钱包，其余 80% 用于买入 BEM 分给矿工。",
  "footer":"合约尚未经过审计。BEM 和代币价格可能大幅下跌。本页面内容不构成投资建议。",
  "wm.title":"选择钱包","wm.note":"已安装的钱包会显示其图标。手机用户请在钱包内置浏览器中打开本页面。","wm.installed":"已安装","wm.install":"安装 ↗","wm.browser":"浏览器钱包",
  "acct.connect":"连接钱包","acct.disconnect":"断开连接","acct.wrong":"网络错误","acct.switch":"切换到 BNB Chain",
@@ -630,7 +629,7 @@ function log(msg){ const l=$("txLog"); const ts=new Date().toLocaleTimeString();
 
 /* ───────── state ───────── */
 const S = { provider:null, wallet:null, account:null, chain:null, token:null, vault:null, live:false, caStatus:"searching",
-  stats:null, user:null, bal:null, minMachines:5n, priceBnb:10n**17n, symbol:"RigFarm", fetchedAt:0, err:null };
+  stats:null, user:null, bal:null, minMachines:5n, priceBnb:5n*10n**16n, symbol:"RigFarm", fetchedAt:0, err:null };
 
 /* ───────── RPC ───────── */
 async function rpcFetch(method, params){
@@ -650,30 +649,27 @@ async function rpc(method, params, preferWallet=true){
 const call = (to,data) => rpc("eth_call",[{to,data:"0x"+data},"latest"]);
 
 /* ───────── official CA detection ─────────
-   Token = newest four.meme TokenCreate event whose creator is the dev wallet (matched by hash). */
+   Token = newest FlapTaxVaultTokenCreated event from the VaultPortal whose vaultFactory is
+   the RigFarm factory and whose transaction was sent by the dev wallet (matched by hash). */
 async function isDevTx(txHash){
   const tx = await rpc("eth_getTransactionByHash",[txHash]);
   if(!tx || !tx.from) return false;
   return (await sha256hex(tx.from.toLowerCase())) === CFG.devHash;
 }
 async function scanRange(from, to){
-  const logs = await rpc("eth_getLogs",[{address:CFG.fourMemeManager, topics:[TOPIC_CREATED], fromBlock:"0x"+from.toString(16), toBlock:"0x"+to.toString(16)}]);
-  for(let i=logs.length-1;i>=0;i--){
-    const d=(logs[i].data||"").replace(/^0x/,""); if(d.length<128) continue;
-    const creator="0x"+d.slice(24,64), token="0x"+d.slice(88,128);
-    if((await sha256hex(creator.toLowerCase()))===CFG.devHash) return token;
-  }
+  const logs = await rpc("eth_getLogs",[{address:CFG.vaultPortal, topics:[TOPIC_CREATED,null,null,"0x"+pad(CFG.factory)], fromBlock:"0x"+from.toString(16), toBlock:"0x"+to.toString(16)}]);
+  for(let i=logs.length-1;i>=0;i--){ if(await isDevTx(logs[i].transactionHash)) return "0x"+logs[i].topics[1].slice(26); }
   return null;
 }
 async function findOfficial(){
   if(isAddr(CFG.officialToken)) return CFG.officialToken;
-  const cached = store.get("rigfarm.official");
+  const cached = store.get("rigfarm.flap.official");
   if(isAddr(cached)) return cached;
   const latest = parseInt(await rpc("eth_blockNumber",[]),16);
   const CHUNK = 5000; let misses = 0;
   for(let to=latest; to>CFG.factoryDeployBlock && misses<3; to-=CHUNK){
     const from = Math.max(CFG.factoryDeployBlock, to-CHUNK+1);
-    try{ const tok = await scanRange(from, to); misses = 0; if(tok){ store.set("rigfarm.official", tok); return tok; } }
+    try{ const tok = await scanRange(from, to); misses = 0; if(tok){ store.set("rigfarm.flap.official", tok); return tok; } }
     catch(e){ misses++; }
   }
   return null;
@@ -690,7 +686,7 @@ function renderCA(){
   const st=$("caState"), row=$("caRow");
   if(S.caStatus==="found" && S.token){
     st.textContent=t("ca.found"); row.hidden=false; $("caAddr").textContent=S.token;
-    $("caFlap").href="https://four.meme/token/"+S.token; $("caScan").href="https://bscscan.com/token/"+S.token;
+    $("caFlap").href="https://flap.sh/bnb/"+S.token; $("caScan").href="https://bscscan.com/token/"+S.token;
     $("officialBox").classList.add("found");
   } else {
     row.hidden=true; st.textContent = S.caStatus==="searching" ? t("ca.searching") : t("ca.none");
@@ -800,7 +796,7 @@ async function loadLive(){
 }
 function demoData(){
   S.stats={machines:1240n, eligible:1185n, bemPerDay:12250000000n, pendingBnb:430000000000000000n};
-  S.minMachines=5n; S.priceBnb=10n**17n; S.symbol="RigFarm"; S.bal=null;
+  S.minMachines=5n; S.priceBnb=5n*10n**16n; S.symbol="RigFarm"; S.bal=null;
   S.user = S.account ? {machines:3n, eligible:false, pending:0n, perDay:0n} : {machines:12n, eligible:true, pending:4183000000n, perDay:12250000000n*12n/1185n};
   S.fetchedAt=Date.now();
 }
@@ -939,7 +935,7 @@ function frame(now){
 /* ───────── calculator ───────── */
 function calc(){
   const vol=+$("cVol").value||0, tax=+$("cTax").value||0, total=Math.max(1,+$("cTotal").value||1), mine=+$("cMine").value||0, price=+$("cPrice").value||0;
-  const taxBps=tax*100, comm = taxBps<=100? 0.06 : 6/taxBps;
+  const taxBps=tax*100, comm = 0.20;
   const bemDay = price>0 ? vol*tax/100*(1-comm)*0.99/price : 0;
   const minN=Number(S.minMachines)||5;
   const mineDay = mine>=minN ? bemDay*mine/Math.max(total,mine) : 0;
